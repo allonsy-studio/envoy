@@ -1,0 +1,540 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+<head>
+		
+		
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>@layer norn.reset, norn.base, norn.layout, norn.components, norn.oss, norn.print;</style>
+<title>envoy: Environment setup, handled.</title>
+<meta name="description" content="Copies values from a root .env into a project .env using .env.example as a template">
+<link rel="canonical" href="https://projects.allons-y.studio/envoy/">
+<meta name="color-scheme" content="light dark">
+
+<meta name="theme-color" content="#33394e">
+
+
+<meta property="og:type" content="website">
+<meta property="og:title" content="envoy: Environment setup, handled.">
+<meta property="og:description" content="Copies values from a root .env into a project .env using .env.example as a template">
+<meta property="og:url" content="https://projects.allons-y.studio/envoy/">
+
+<meta property="og:image" content="https://projects.allons-y.studio/envoy/assets/img/og-image.png">
+<meta property="og:image:alt" content="envoy">
+<meta name="twitter:card" content="summary_large_image">
+
+<link rel="stylesheet" href="/envoy/preview/50/bundle/qRRfkAgkBL.css">
+<script src="/envoy/preview/50/bundle/j_QpE-jqq5.js" defer=""></script>
+
+		<meta property="og:site_name" content="envoy">
+		<meta property="og:locale" content="en_US">
+		<link rel="icon" href="/envoy/preview/50/assets/img/favicon.png" type="image/png">
+		
+		<link rel="apple-touch-icon" href="/envoy/preview/50/assets/img/apple-touch-icon.png">
+		
+<link rel="stylesheet" href="/envoy/preview/50/assets/styles/project.css">
+<link rel="preload" href="/envoy/preview/50/assets/fonts/instrument-sans-var.woff2" as="font" type="font/woff2" crossorigin="">
+<link rel="preload" href="/envoy/preview/50/assets/fonts/pt-mono.woff2" as="font" type="font/woff2" crossorigin="">
+
+
+
+		
+		
+		
+	</head>
+	<body>
+		<norn-skip-link><a href="#main">Skip to content</a>
+
+</norn-skip-link>
+		<oss-bar><aside aria-labelledby="oss-bar-webc-VI9dD"><p id="oss-bar-webc-VI9dD"><span>Brought to you by</span> <a href="https://allons-y.studio"><span>Allons<span>-</span>y</span> <span>Studio</span></a></p></aside>
+
+</oss-bar>
+		<norn-header><header>
+	<a rel="home" href="/envoy/preview/50/">
+				<img src="/envoy/preview/50/assets/img/logo-envoy.png" alt="envoy">
+				
+			</a>
+	<details>
+		<summary>Menu</summary>
+		<nav aria-labelledby="norn-header-webc-Dhdmv"><span data-label="" id="norn-header-webc-Dhdmv">Primary</span>
+			
+			<a href="#install">Install</a>
+<a href="#usage">Usage</a>
+<a href="#features">Features</a>
+<a href="https://github.com/allonsy-studio/envoy">GitHub</a>
+<a href="https://www.npmjs.com/package/@allons-y/envoy">npm</a>
+		</nav>
+	</details>
+</header>
+
+</norn-header>
+		<main id="main" tabindex="-1"><norn-hero><header>
+	<h1>
+		<span>envoy</span>
+		<span>Environment setup, handled.</span>
+	</h1>
+	<p>Envoy reads each .env.example in your project as a template, fills it from the real values in your root ~/.env, &amp; writes a complete .env beside it. Then it stays on as a guardrail, so those values never end up in a commit.</p>
+	<nav aria-labelledby="norn-landing-actions">
+		<span id="norn-landing-actions" hidden="">Get started</span>
+		<ul role="list">
+			<li><norn-link-button><a href="#install" data-variant="primary">Get started</a>
+
+</norn-link-button></li>
+			<li><norn-link-button><a href="https://github.com/allonsy-studio/envoy" data-variant="secondary">View on GitHub</a>
+
+</norn-link-button></li>
+		</ul>
+	</nav>
+	<norn-fact-list><ul role="list" data-gap="l">
+		<li><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+	<path d="M5 12l5 5L20 7"></path>
+</svg>
+
+
+</norn-icon>Free &amp; open source</li>
+		<li><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+	<path d="M5 12l5 5L20 7"></path>
+</svg>
+
+
+</norn-icon><span>License: Apache-2.0</span></li>
+		<li><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+	<path d="M5 12l5 5L20 7"></path>
+</svg>
+
+
+</norn-icon><span>Node 24+</span></li>
+	</ul>
+
+</norn-fact-list>
+	
+		<norn-code-block id="usage">
+<figure>
+	<figcaption>Run it on every install from package.json</figcaption>
+	<norn-copy-button>
+<button type="button" hidden="" data-value='{
+  "scripts": {
+    "postinstall": "envoy",
+    "precommit": "envoy --check"
+  }
+}
+' data-strings="norn-code-block-webc-L2tUD" data-compact="" data-surface="code"><span data-icons=""><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+	<path d="M9 9h11v11H9zM15 9V4H4v11h5"></path>
+</svg>
+
+
+</norn-icon><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+	<path d="M5 12l5 5L20 7"></path>
+</svg>
+
+
+</norn-icon></span><span data-label=""></span></button>
+<span role="status"></span>
+
+
+</norn-copy-button>
+	<pre dir="ltr" data-language="json"><code data-tokens="[[&quot;punctuation&quot;,&quot;function&quot;,&quot;string&quot;],[0,0,1,0,3,1,1,0,7,0,0,2,0,1,1,0,5,1,1,0,11,0,0,2,2,1,7,0,0,1,0,5,1,1,0,9,0,0,2,2,1,15,0,3,1,0,1,1]]">{
+  "scripts": {
+    "postinstall": "envoy",
+    "precommit": "envoy --check"
+  }
+}
+</code></pre>
+	<span hidden="" id="norn-code-block-webc-L2tUD">
+		<span data-string="label" id="norn-code-block-webc-L2tUD-copy">Copy {name} to clipboard</span>
+		<span data-string="copy">Copy</span>
+		<span data-string="copied">Copied</span>
+		<span data-string="failed">Copy failed</span>
+	</span>
+	<span data-name="" hidden=""><span data-default="">json code</span></span>
+</figure>
+
+
+</norn-code-block>
+		
+	
+</header>
+
+</norn-hero>
+<section id="install">
+	<h2>Install</h2>
+	<norn-code-block>
+<figure>
+	
+	<norn-copy-button>
+<button type="button" hidden="" data-value="yarn add --dev @allons-y/envoy" data-strings="norn-code-block-webc-LkEEl" data-compact="" data-surface="code"><span data-icons=""><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+	<path d="M9 9h11v11H9zM15 9V4H4v11h5"></path>
+</svg>
+
+
+</norn-icon><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+	<path d="M5 12l5 5L20 7"></path>
+</svg>
+
+
+</norn-icon></span><span data-label=""></span></button>
+<span role="status"></span>
+
+
+</norn-copy-button>
+	<pre dir="ltr" data-language="sh"><code data-tokens="[[&quot;function&quot;,&quot;keyword&quot;,&quot;flag&quot;,&quot;string&quot;],[0,0,4,1,1,3,2,1,5,3,1,15]]">yarn add --dev @allons-y/envoy</code></pre>
+	<span hidden="" id="norn-code-block-webc-LkEEl">
+		<span data-string="label" id="norn-code-block-webc-LkEEl-copy">Copy {name} to clipboard</span>
+		<span data-string="copy">Copy</span>
+		<span data-string="copied">Copied</span>
+		<span data-string="failed">Copy failed</span>
+	</span>
+	<span data-name="" hidden=""><span data-default="">sh code</span></span>
+</figure>
+
+
+</norn-code-block>
+</section>
+<section id="features">
+	<h2>Features</h2>
+	<norn-card-grid><ul role="list">
+		<li>
+			<norn-card><article>
+				<h3>
+					
+					<span>Template-driven</span>
+				</h3>
+				<p>Your .env.example sets the shape &amp; your root ~/.env supplies the values. Comments &amp; blank lines are written through untouched.</p>
+			<div data-media=""></div></article>
+
+</norn-card>
+		</li>
+<li>
+			<norn-card><article>
+				<h3>
+					
+					<span>Monorepo-aware</span>
+				</h3>
+				<p>Every .env.example under the project root gets its own .env, so five packages take one command, not five rounds of copy &amp; paste.</p>
+			<div data-media=""></div></article>
+
+</norn-card>
+		</li>
+<li>
+			<norn-card><article>
+				<h3>
+					
+					<span>Set it &amp; forget it</span>
+				</h3>
+				<p>Envoy skips any .env that already exists, so it runs safely on every install. Keys missing from ~/.env fall back to the example value.</p>
+			<div data-media=""></div></article>
+
+</norn-card>
+		</li>
+<li>
+			<norn-card><article>
+				<h3>
+					
+					<span>Secrets in, never out</span>
+				</h3>
+				<p>Envoy refuses to write into a .env that git tracks, &amp; envoy --check fails a commit when a real secret has leaked into a staged file.</p>
+			<div data-media=""></div></article>
+
+</norn-card>
+		</li>
+<li>
+			<norn-card><article>
+				<h3>
+					
+					<span>Local-first</span>
+				</h3>
+				<p>Envoy reads ~/.env on your machine: no network calls, no accounts, no telemetry, &amp; nothing to configure.</p>
+			<div data-media=""></div></article>
+
+</norn-card>
+		</li>
+<li>
+			<norn-card><article>
+				<h3>
+					
+					<span>MCP tools</span>
+				</h3>
+				<p>An MCP server exposes copy_env &amp; check_env, so Claude Code, Claude Desktop, &amp; other MCP hosts can set up &amp; check a project for you.</p>
+			<div data-media=""></div></article>
+
+</norn-card>
+		</li>
+	</ul>
+
+</norn-card-grid>
+</section>
+
+<section>
+	<norn-rich-text><norn-heading-anchor>
+
+
+
+
+<h2 id="how-it-works"><a href="#how-it-works">How it works</a></h2>
+
+</norn-heading-anchor>
+<p>Keep your real values in a root <code>~/.env</code> once:</p>
+<norn-code-block>
+<figure>
+	
+	<norn-copy-button>
+<button type="button" hidden="" data-value="# ~/.env
+DATABASE_URL=postgres://localhost:5432/mydb
+STRIPE_SECRET_KEY=sk_test_...
+" data-strings="norn-code-block-webc-Y-F0q" data-compact="" data-surface="code"><span data-icons=""><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+	<path d="M9 9h11v11H9zM15 9V4H4v11h5"></path>
+</svg>
+
+
+</norn-icon><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+	<path d="M5 12l5 5L20 7"></path>
+</svg>
+
+
+</norn-icon></span><span data-label=""></span></button>
+<span role="status"></span>
+
+
+</norn-copy-button>
+	<pre dir="ltr" data-language="sh"><code data-tokens="[[&quot;comment&quot;,&quot;punctuation&quot;,&quot;string&quot;],[0,0,8,1,13,1,2,0,30,1,18,1,2,0,11]]"># ~/.env
+DATABASE_URL=postgres://localhost:5432/mydb
+STRIPE_SECRET_KEY=sk_test_...
+</code></pre>
+	<span hidden="" id="norn-code-block-webc-Y-F0q">
+		<span data-string="label" id="norn-code-block-webc-Y-F0q-copy">Copy {name} to clipboard</span>
+		<span data-string="copy">Copy</span>
+		<span data-string="copied">Copied</span>
+		<span data-string="failed">Copy failed</span>
+	</span>
+	<span data-name="" hidden=""><span data-default="">sh code</span></span>
+</figure>
+
+
+</norn-code-block>
+<p>Then, in any project, envoy:</p>
+<ol>
+<li>Finds every <code>.env.example</code> under the project root, skipping <code>node_modules</code>.</li>
+<li>Skips any example that already has a <code>.env</code> beside it, unless you pass <code>--force</code>.</li>
+<li>Checks git: it blocks a <code>.env</code> that git tracks &amp; warns about one that no <code>.gitignore</code> covers.</li>
+<li>Fills each <code>KEY=VALUE</code> line from <code>~/.env</code>, or keeps the example value when the key is missing.</li>
+<li>Writes the result to <code>.env</code> beside the example.</li>
+</ol>
+<p>Try it once without installing anything:</p>
+<norn-code-block>
+<figure>
+	
+	<norn-copy-button>
+<button type="button" hidden="" data-value="npx @allons-y/envoy
+" data-strings="norn-code-block-webc-RCAjd" data-compact="" data-surface="code"><span data-icons=""><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+	<path d="M9 9h11v11H9zM15 9V4H4v11h5"></path>
+</svg>
+
+
+</norn-icon><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+	<path d="M5 12l5 5L20 7"></path>
+</svg>
+
+
+</norn-icon></span><span data-label=""></span></button>
+<span role="status"></span>
+
+
+</norn-copy-button>
+	<pre dir="ltr" data-language="sh"><code data-tokens="[[&quot;function&quot;,&quot;keyword&quot;],[0,0,3,1,1,15]]">npx @allons-y/envoy
+</code></pre>
+	<span hidden="" id="norn-code-block-webc-RCAjd">
+		<span data-string="label" id="norn-code-block-webc-RCAjd-copy">Copy {name} to clipboard</span>
+		<span data-string="copy">Copy</span>
+		<span data-string="copied">Copied</span>
+		<span data-string="failed">Copy failed</span>
+	</span>
+	<span data-name="" hidden=""><span data-default="">sh code</span></span>
+</figure>
+
+
+</norn-code-block>
+<norn-heading-anchor>
+
+
+
+
+<h2 id="guard-your-commits"><a href="#guard-your-commits">Guard your commits</a></h2>
+
+</norn-heading-anchor>
+<p><code>envoy --check</code> is read-only. It scans the files staged for commit, or every tracked file when nothing is staged, &amp; fails when one holds a value from your <code>~/.env</code>. A clean run exits zero &amp; prints nothing, so it fits a pre-commit hook or a CI step.</p>
+<norn-code-block>
+<figure>
+	
+	<norn-copy-button>
+<button type="button" hidden="" data-value="⚠ Possible secret detected in .env.example:
+  STRIPE_SECRET_KEY contains a value matching your local ~/.env
+" data-strings="norn-code-block-webc-BsX5K" data-compact="" data-surface="code"><span data-icons=""><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+	<path d="M9 9h11v11H9zM15 9V4H4v11h5"></path>
+</svg>
+
+
+</norn-icon><norn-icon>
+<svg viewBox="0 0 24 24" aria-hidden="true">
+	<path d="M5 12l5 5L20 7"></path>
+</svg>
+
+
+</norn-icon></span><span data-label=""></span></button>
+<span role="status"></span>
+
+
+</norn-copy-button>
+	<pre dir="ltr" data-language="text"><code>⚠ Possible secret detected in .env.example:
+  STRIPE_SECRET_KEY contains a value matching your local ~/.env
+</code></pre>
+	<span hidden="" id="norn-code-block-webc-BsX5K">
+		<span data-string="label" id="norn-code-block-webc-BsX5K-copy">Copy {name} to clipboard</span>
+		<span data-string="copy">Copy</span>
+		<span data-string="copied">Copied</span>
+		<span data-string="failed">Copy failed</span>
+	</span>
+	<span data-name="" hidden=""><span data-default="">text code</span></span>
+</figure>
+
+
+</norn-code-block>
+<p>Only exact, full matches count, &amp; placeholders such as <code>changeme</code> or <code>&lt;your-key&gt;</code> are ignored. Without a <code>~/.env</code>, envoy warns when a key that looks secret, such as <code>*_TOKEN</code>, holds a value that isn't a placeholder.</p>
+<norn-heading-anchor>
+
+
+
+
+<h2 id="options"><a href="#options">Options</a></h2>
+
+</norn-heading-anchor>
+<norn-simple-table><span hidden="" id="norn-simple-table-webc-PBuWz"></span>
+<div><table>
+<thead>
+<tr>
+<th>Flag</th>
+<th>Alias</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--force</code></td>
+<td><code>-f</code></td>
+<td>Overwrite existing <code>.env</code> files</td>
+</tr>
+<tr>
+<td><code>--dry-run</code></td>
+<td><code>-n</code></td>
+<td>Show what would be written, without writing</td>
+</tr>
+<tr>
+<td><code>--root &lt;path&gt;</code></td>
+<td><code>-r</code></td>
+<td>Read a different root env file (default <code>~/.env</code>)</td>
+</tr>
+<tr>
+<td><code>--dir &lt;path&gt;</code></td>
+<td><code>-d</code></td>
+<td>Scan another directory (default: the current one)</td>
+</tr>
+<tr>
+<td><code>--skip-audit</code></td>
+<td><code>-s</code></td>
+<td>Skip the git safety checks</td>
+</tr>
+<tr>
+<td><code>--check</code></td>
+<td><code>-c</code></td>
+<td>Check tracked files for leaked secrets</td>
+</tr>
+</tbody>
+</table>
+</div>
+<p data-note=""></p>
+
+
+</norn-simple-table>
+<p>Publishing a package? Pair the <code>postinstall</code> hook with <a href="https://github.com/typicode/pinst"><code>pinst</code></a> so it doesn't run for the people who install yours. The <a href="https://github.com/allonsy-studio/envoy#readme">README</a> covers that, the MCP setup, &amp; every check in detail.</p>
+</norn-rich-text>
+
+
+</section>
+<oss-cta><section>
+	<svg aria-hidden="true" width="72" height="72" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><path d="M 433.41 375.67 A 214 214 0 0 1 209.68 464.93" fill="none" stroke="#7BD1E6" stroke-width="42" stroke-linecap="butt"></path><circle cx="433.41" cy="375.67" r="21.00" fill="#7BD1E6"></circle><path d="M 188.10 458.94 A 214 214 0 0 1 42.29 267.20" fill="none" stroke="#C92C6B" stroke-width="42" stroke-linecap="butt"></path><path d="M 42.29 244.80 A 214 214 0 0 1 188.10 53.06" fill="none" stroke="#FF9A56" stroke-width="42" stroke-linecap="butt"></path><path d="M 209.68 47.07 A 214 214 0 0 1 433.41 136.33" fill="none" stroke="#FFD36C" stroke-width="42" stroke-linecap="butt"></path><circle cx="433.41" cy="136.33" r="21.00" fill="#FFD36C"></circle><rect x="374" y="224" width="118" height="64" rx="26" fill="#EFEBDF" stroke="#33394E" stroke-width="16"></rect><circle cx="256" cy="256" r="150" fill="#EFEBDF" stroke="#33394E" stroke-width="16"></circle><circle cx="256" cy="256" r="104" fill="#C2B1A6"></circle></svg>
+	<div>
+		<p>Allons-y Studio</p>
+		
+		
+		<h2>Let's build something great together</h2>
+		<p>A front-end &amp; design systems studio helping teams ship consistent, accessible UI faster.</p>
+	</div>
+	<ul role="list">
+		<li><norn-link-button><a href="https://scheduler.zoom.us/allonsy-studio/discovery" data-variant="primary">Book a discovery call</a>
+
+</norn-link-button></li>
+		<li><norn-link-button><a href="mailto:consulting@allons-y.studio" data-variant="secondary">Email the studio</a>
+
+</norn-link-button></li>
+	</ul>
+</section>
+
+</oss-cta></main>
+		<norn-footer><footer>
+	<div>
+			<div>
+				<p><strong>@allons-y/envoy</strong></p>
+				<p>Environment setup, handled.</p>
+				<p data-badges="">
+					<a href="https://www.npmjs.com/package/@allons-y/envoy"><img alt="npm version of @allons-y/envoy" src="https://img.shields.io/npm/v/@allons-y/envoy?logo=npm&amp;labelColor=black&amp;color=%23b3262d" width="105" height="20" loading="lazy"></a>
+<a href="https://www.npmjs.com/package/@allons-y/envoy"><img alt="weekly npm downloads of @allons-y/envoy" src="https://img.shields.io/npm/dw/@allons-y/envoy?logo=npm&amp;labelColor=black&amp;color=%23b3262d" width="157" height="20" loading="lazy"></a>
+				</p>
+				<p>
+					<small>Licensed under <a href="https://github.com/allonsy-studio/envoy/blob/main/LICENSE">Apache-2.0</a></small>
+				</p>
+			</div>
+			<nav aria-labelledby="norn-base-footer">
+				<span id="norn-base-footer" hidden="">Footer</span>
+				<div>
+					<p><strong>Project</strong></p>
+					<ul>
+						<li><a href="https://github.com/allonsy-studio/envoy">GitHub</a></li>
+<li><a href="https://www.npmjs.com/package/@allons-y/envoy">npm</a></li>
+<li><a href="https://github.com/allonsy-studio/envoy/blob/main/CHANGELOG.md">Changelog</a></li>
+					</ul>
+				</div>
+<div>
+					<p><strong>Help</strong></p>
+					<ul>
+						<li><a href="https://github.com/allonsy-studio/envoy/issues">Report an issue</a></li>
+<li><a href="https://github.com/allonsy-studio/envoy/blob/main/.github/CONTRIBUTING.md">Contributing guide</a></li>
+<li><a href="https://github.com/allonsy-studio/envoy/blob/main/.github/CODE_OF_CONDUCT.md">Code of conduct</a></li>
+<li><a href="https://github.com/allonsy-studio/.github/blob/main/SECURITY.md">Security policy</a></li>
+					</ul>
+				</div>
+			</nav>
+			<oss-credit><p>Built &amp; maintained by <a href="https://allons-y.studio">Allons-y Studio</a></p>
+<p>Allons-y!</p>
+
+</oss-credit>
+			
+		</div>
+	<div></div>
+</footer>
+
+</norn-footer>
+	
+
+</body>
+</html>
