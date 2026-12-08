@@ -18,6 +18,8 @@ export default async () => {
 	// The footer shows npm badges once the package has a release.
 	return {
 		...site,
+		// The product's name as a wordmark, not the package's lowercase name: the hero, the logo's alt text & the page title use it.
+		name: "Envoy",
 		npmRelease: await npmRelease(site.packageName),
 		badgeColor: accentHex(
 			path.join(

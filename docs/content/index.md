@@ -14,7 +14,7 @@ DATABASE_URL=postgres://localhost:5432/mydb
 STRIPE_SECRET_KEY=sk_test_...
 ```
 
-Then, in any project, envoy:
+Then, in any project, envoy makes five stops:
 
 1. Finds every `.env.example` under the project root, skipping `node_modules`.
 2. Skips any example that already has a `.env` beside it, unless you pass `--force`.
