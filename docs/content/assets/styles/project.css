@@ -1,0 +1,211 @@
+/*
+ * Envoy's own look, on top of the studio layer: the courier's palette, his portrait in the hero,
+ * airmail stripes in place of the studio arcs, the install steps as a delivery route, and a postmark on --check.
+ * Unlayered, so every rule here wins over the norn and norn.oss layers. Edit freely; the scaffold never overwrites this file.
+ * The studio banner, call to action & footer credit keep the studio's colors.
+ */
+/* Space Grotesk, the face of the wordmark on the social card, for headings only. */
+@font-face {
+	font-family: "Space Grotesk";
+	src: url("../fonts/space-grotesk-var.woff2") format("woff2");
+	font-weight: 300 700;
+	font-display: swap;
+}
+
+:root {
+	--norn-font-heading: "Space Grotesk", var(--norn-font-body, ui-sans-serif, system-ui, sans-serif);
+
+	/* The courier's palette, sampled from the mascot & the envelope mark. */
+	--envoy-navy: #0b2c5a; /* envelope ink & wordmark: 12.6:1 on cream */
+	--envoy-coat: #2b4159; /* his jacket */
+	--envoy-red: #b3262d; /* the beret, deepened for text: 6.2:1 on cream */
+	--envoy-beret: #de3e40; /* the beret as drawn, for decoration only */
+	--envoy-mustard: #f9d02a; /* the envelope flap & his satchel strap, for decoration only */
+	--envoy-cream: #fbf5e9; /* the paper */
+	--envoy-envelope: #f3e8cf; /* the envelope */
+
+	/* The stripes & route ink: navy on paper, a light airmail blue on the dark page. */
+	--envoy-ink: light-dark(var(--envoy-navy), #9fb8de);
+	--envoy-stamp: light-dark(var(--envoy-red), #ff9b94);
+
+	/* A literal hex, not var(--envoy-red): site.js reads it for the npm badge color. */
+	--norn-ui-accent: #b3262d;
+
+	/* Paper & envelope in light; a night-post navy in dark. */
+	--norn-surface-base: light-dark(var(--envoy-cream), #0e1a2f);
+	--norn-surface-raised: light-dark(var(--envoy-envelope), #1a2943);
+	--norn-surface-code: light-dark(#f8efdc, #1c2c48);
+	--norn-text-base: light-dark(var(--envoy-navy), var(--envoy-cream));
+	--norn-text-muted: light-dark(#4e586b, #c8bda5);
+}
+
+/* The hero: the wordmark & tagline beside the courier, the way the social card has them. */
+norn-hero > header {
+	grid-template-columns: minmax(0, 1fr);
+
+	/* The courier is decoration: the headline already names the product, so he has no text to read. */
+	&::before {
+		content: "";
+		justify-self: start;
+		inline-size: 7rem;
+		aspect-ratio: 846 / 795;
+		background: url("../img/envoy-courier.webp") center / contain no-repeat;
+	}
+
+	& > :not(h1, p, nav, norn-fact-list) {
+		grid-column: 1 / -1;
+	}
+
+	/* The name as a wordmark, not an eyebrow. */
+	& > h1 > :first-child:not(:last-child) {
+		color: var(--norn-text-base);
+		font-size: 1.7em;
+		font-weight: 700;
+		letter-spacing: -0.035em;
+		line-height: 0.95;
+		text-transform: none;
+	}
+
+	/* The tagline under a beret-red rule. */
+	& > h1 > :last-child:not(:first-child) {
+		font-size: 0.72em;
+		font-weight: 500;
+		text-decoration-color: var(--envoy-beret);
+		text-decoration-thickness: 0.1em;
+	}
+
+	/* Airmail stripes in place of the studio arcs. */
+	&::after {
+		grid-column: 1 / -1;
+		background: repeating-linear-gradient(-45deg, var(--envoy-beret) 0 12px, transparent 12px 18px, var(--envoy-ink) 18px 30px, transparent 30px 36px) bottom / 100% 8px no-repeat;
+		block-size: calc(8px + var(--norn-space-m, 1.25rem));
+	}
+
+	@media (width >= 48rem) {
+		grid-template-columns: minmax(0, 1fr) auto;
+		column-gap: var(--norn-space-xl, 4rem);
+
+		& > h1,
+		& > p,
+		& > nav,
+		& > norn-fact-list {
+			grid-column: 1;
+		}
+
+		&::before {
+			grid-column: 2;
+			grid-row: 1 / span 4;
+			align-self: center;
+			inline-size: clamp(13rem, 24vw, 18rem);
+		}
+	}
+
+	/* In forced colors, the courier as line art in the text color. */
+	@media (forced-colors: active) {
+		&::before {
+			forced-color-adjust: none;
+			background: CanvasText;
+			mask: url("../img/envoy-courier-outline.svg") center / contain no-repeat;
+		}
+	}
+
+	@media print {
+		&::before {
+			display: none;
+		}
+	}
+}
+
+/* Each section's bar as a short strip of airmail border. */
+norn-hero ~ section:has(> h2, > norn-heading-anchor > h2)::before {
+	inline-size: 3.5rem;
+	border-radius: 0;
+	background: repeating-linear-gradient(-45deg, var(--envoy-beret) 0 8px, transparent 8px 12px, var(--envoy-ink) 12px 20px, transparent 20px 24px);
+}
+
+/* The envelope's flap along the top of each feature card. */
+norn-card-grid norn-card > article {
+	border-block-start: 4px solid var(--envoy-mustard);
+}
+
+/* How it works: the five steps as stops on a delivery route, ending at the delivered .env. */
+norn-heading-anchor:has(#how-it-works) ~ ol {
+	--_stop: 1.75rem;
+	padding-inline-start: 0;
+	list-style: none;
+	counter-reset: envoy-stop;
+
+	& > li {
+		position: relative;
+		margin: 0;
+		padding-block-end: var(--norn-space-s, 0.75rem);
+		padding-inline-start: calc(var(--_stop) + var(--norn-space-s, 0.75rem));
+		counter-increment: envoy-stop;
+
+		/* The stop: a numbered marker in envelope ink. Its number repeats the list's own, so it is hidden from assistive tech. */
+		&::before {
+			content: counter(envoy-stop) / "";
+			position: absolute;
+			inset-block-start: 0;
+			inset-inline-start: 0;
+			display: grid;
+			place-items: center;
+			inline-size: var(--_stop);
+			block-size: var(--_stop);
+			border: 2px solid var(--envoy-ink);
+			border-radius: 50%;
+			background: var(--norn-surface-base);
+			color: var(--norn-text-base);
+			font-size: var(--norn-font-size-s, 0.875rem);
+			font-weight: 700;
+		}
+
+		/* The road to the next stop. */
+		&:not(:last-child)::after {
+			content: "";
+			position: absolute;
+			inset-block: var(--_stop) 0;
+			inset-inline-start: calc(var(--_stop) / 2 - 1px);
+			border-inline-start: 2px dashed var(--envoy-ink);
+		}
+
+		/* The last stop: delivered. */
+		&:last-child::before {
+			border-color: var(--envoy-navy);
+			background: var(--envoy-mustard);
+			color: var(--envoy-navy);
+		}
+	}
+}
+
+/* Guard your commits: the warning that --check prints, stamped Return to sender. */
+norn-heading-anchor:has(#guard-your-commits) + p + norn-code-block > figure {
+	position: relative;
+
+	@media (width >= 64rem) {
+		&::after {
+			content: "Return to sender" / "";
+			position: absolute;
+			inset-block-start: 50%;
+			inset-inline-start: calc(100% + var(--norn-space-l, 2rem));
+			padding: 0.35em 0.7em;
+			border: 3px double var(--envoy-stamp);
+			border-radius: 0.4em;
+			color: var(--envoy-stamp);
+			font-family: var(--norn-font-mono, ui-monospace, monospace);
+			font-size: var(--norn-font-size-s, 0.875rem);
+			font-weight: 700;
+			letter-spacing: 0.12em;
+			white-space: nowrap;
+			text-transform: uppercase;
+			transform: translateY(-50%) rotate(-8deg);
+			opacity: 0.9;
+		}
+	}
+
+	@media print {
+		&::after {
+			display: none;
+		}
+	}
+}
