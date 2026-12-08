@@ -34,8 +34,8 @@
 	"ogImage": "og-image.png",
 	"tagline": "Environment setup, handled.",
 	"usage": {
-		"caption": "Run it on every install from package.json",
-		"code": "{\n  \"scripts\": {\n    \"postinstall\": \"envoy\",\n    \"precommit\": \"envoy --check\"\n  }\n}\n",
-		"language": "json"
+		"caption": "Onboard, then guard",
+		"code": "# Fill this project's .env from your ~/.env\nnpx @allons-y/envoy\n# ✨ Created /your/project/.env\n\n# Fail the commit if a real secret slipped into a tracked file\nenvoy --check\n",
+		"language": "sh"
 	}
 }
