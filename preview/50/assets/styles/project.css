@@ -4,7 +4,17 @@
  * Unlayered, so every rule here wins over the norn and norn.oss layers. Edit freely; the scaffold never overwrites this file.
  * The studio banner, call to action & footer credit keep the studio's colors.
  */
+/* Space Grotesk, the face of the wordmark on the social card, for headings only. */
+@font-face {
+	font-family: "Space Grotesk";
+	src: url("../fonts/space-grotesk-var.woff2") format("woff2");
+	font-weight: 300 700;
+	font-display: swap;
+}
+
 :root {
+	--norn-font-heading: "Space Grotesk", var(--norn-font-body, ui-sans-serif, system-ui, sans-serif);
+
 	/* The courier's palette, sampled from the mascot & the envelope mark. */
 	--envoy-navy: #0b2c5a; /* envelope ink & wordmark: 12.6:1 on cream */
 	--envoy-coat: #2b4159; /* his jacket */

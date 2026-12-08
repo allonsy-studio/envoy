@@ -56,7 +56,7 @@
 			</a>
 	<details>
 		<summary>Menu</summary>
-		<nav aria-labelledby="norn-header-webc-gD4zN"><span data-label="" id="norn-header-webc-gD4zN">Primary</span>
+		<nav aria-labelledby="norn-header-webc-XBvRZ"><span data-label="" id="norn-header-webc-XBvRZ">Primary</span>
 			
 			<a href="#install">Install</a>
 <a href="#usage">Usage</a>
@@ -113,15 +113,15 @@
 	
 		<norn-code-block id="usage">
 <figure>
-	<figcaption>Run it on every install from package.json</figcaption>
+	<figcaption>Onboard, then guard</figcaption>
 	<norn-copy-button>
-<button type="button" hidden="" data-value='{
-  "scripts": {
-    "postinstall": "envoy",
-    "precommit": "envoy --check"
-  }
-}
-' data-strings="norn-code-block-webc-KJBdN" data-compact="" data-surface="code"><span data-icons=""><norn-icon>
+<button type="button" hidden="" data-value="# Fill this project's .env from your ~/.env
+npx @allons-y/envoy
+# ✨ Created /your/project/.env
+
+# Fail the commit if a real secret slipped into a tracked file
+envoy --check
+" data-strings="norn-code-block-webc-mahSV" data-compact="" data-surface="code"><span data-icons=""><norn-icon>
 <svg viewBox="0 0 24 24" aria-hidden="true">
 	<path d="M9 9h11v11H9zM15 9V4H4v11h5"></path>
 </svg>
@@ -138,20 +138,20 @@
 
 
 </norn-copy-button>
-	<pre dir="ltr" data-language="json"><code data-tokens="[[&quot;punctuation&quot;,&quot;function&quot;,&quot;string&quot;],[0,0,1,0,3,1,1,0,7,0,0,2,0,1,1,0,5,1,1,0,11,0,0,2,2,1,7,0,0,1,0,5,1,1,0,9,0,0,2,2,1,15,0,3,1,0,1,1]]">{
-  "scripts": {
-    "postinstall": "envoy",
-    "precommit": "envoy --check"
-  }
-}
+	<pre dir="ltr" data-language="sh"><code data-tokens="[[&quot;comment&quot;,&quot;function&quot;,&quot;keyword&quot;,&quot;flag&quot;],[0,0,43,1,1,3,2,1,15,0,1,30,0,2,62,1,1,5,3,1,7]]"># Fill this project's .env from your ~/.env
+npx @allons-y/envoy
+# ✨ Created /your/project/.env
+
+# Fail the commit if a real secret slipped into a tracked file
+envoy --check
 </code></pre>
-	<span hidden="" id="norn-code-block-webc-KJBdN">
-		<span data-string="label" id="norn-code-block-webc-KJBdN-copy">Copy {name} to clipboard</span>
+	<span hidden="" id="norn-code-block-webc-mahSV">
+		<span data-string="label" id="norn-code-block-webc-mahSV-copy">Copy {name} to clipboard</span>
 		<span data-string="copy">Copy</span>
 		<span data-string="copied">Copied</span>
 		<span data-string="failed">Copy failed</span>
 	</span>
-	<span data-name="" hidden=""><span data-default="">json code</span></span>
+	<span data-name="" hidden=""><span data-default="">sh code</span></span>
 </figure>
 
 
@@ -167,7 +167,7 @@
 <figure>
 	
 	<norn-copy-button>
-<button type="button" hidden="" data-value="yarn add --dev @allons-y/envoy" data-strings="norn-code-block-webc-O1ZYr" data-compact="" data-surface="code"><span data-icons=""><norn-icon>
+<button type="button" hidden="" data-value="yarn add --dev @allons-y/envoy" data-strings="norn-code-block-webc-O5Orr" data-compact="" data-surface="code"><span data-icons=""><norn-icon>
 <svg viewBox="0 0 24 24" aria-hidden="true">
 	<path d="M9 9h11v11H9zM15 9V4H4v11h5"></path>
 </svg>
@@ -185,8 +185,8 @@
 
 </norn-copy-button>
 	<pre dir="ltr" data-language="sh"><code data-tokens="[[&quot;function&quot;,&quot;keyword&quot;,&quot;flag&quot;,&quot;string&quot;],[0,0,4,1,1,3,2,1,5,3,1,15]]">yarn add --dev @allons-y/envoy</code></pre>
-	<span hidden="" id="norn-code-block-webc-O1ZYr">
-		<span data-string="label" id="norn-code-block-webc-O1ZYr-copy">Copy {name} to clipboard</span>
+	<span hidden="" id="norn-code-block-webc-O5Orr">
+		<span data-string="label" id="norn-code-block-webc-O5Orr-copy">Copy {name} to clipboard</span>
 		<span data-string="copy">Copy</span>
 		<span data-string="copied">Copied</span>
 		<span data-string="failed">Copy failed</span>
@@ -288,7 +288,7 @@
 <button type="button" hidden="" data-value="# ~/.env
 DATABASE_URL=postgres://localhost:5432/mydb
 STRIPE_SECRET_KEY=sk_test_...
-" data-strings="norn-code-block-webc-Wg6CJ" data-compact="" data-surface="code"><span data-icons=""><norn-icon>
+" data-strings="norn-code-block-webc-20qNv" data-compact="" data-surface="code"><span data-icons=""><norn-icon>
 <svg viewBox="0 0 24 24" aria-hidden="true">
 	<path d="M9 9h11v11H9zM15 9V4H4v11h5"></path>
 </svg>
@@ -309,8 +309,8 @@ STRIPE_SECRET_KEY=sk_test_...
 DATABASE_URL=postgres://localhost:5432/mydb
 STRIPE_SECRET_KEY=sk_test_...
 </code></pre>
-	<span hidden="" id="norn-code-block-webc-Wg6CJ">
-		<span data-string="label" id="norn-code-block-webc-Wg6CJ-copy">Copy {name} to clipboard</span>
+	<span hidden="" id="norn-code-block-webc-20qNv">
+		<span data-string="label" id="norn-code-block-webc-20qNv-copy">Copy {name} to clipboard</span>
 		<span data-string="copy">Copy</span>
 		<span data-string="copied">Copied</span>
 		<span data-string="failed">Copy failed</span>
@@ -334,7 +334,7 @@ STRIPE_SECRET_KEY=sk_test_...
 	
 	<norn-copy-button>
 <button type="button" hidden="" data-value="npx @allons-y/envoy
-" data-strings="norn-code-block-webc-SPs-F" data-compact="" data-surface="code"><span data-icons=""><norn-icon>
+" data-strings="norn-code-block-webc-PpItu" data-compact="" data-surface="code"><span data-icons=""><norn-icon>
 <svg viewBox="0 0 24 24" aria-hidden="true">
 	<path d="M9 9h11v11H9zM15 9V4H4v11h5"></path>
 </svg>
@@ -353,8 +353,8 @@ STRIPE_SECRET_KEY=sk_test_...
 </norn-copy-button>
 	<pre dir="ltr" data-language="sh"><code data-tokens="[[&quot;function&quot;,&quot;keyword&quot;],[0,0,3,1,1,15]]">npx @allons-y/envoy
 </code></pre>
-	<span hidden="" id="norn-code-block-webc-SPs-F">
-		<span data-string="label" id="norn-code-block-webc-SPs-F-copy">Copy {name} to clipboard</span>
+	<span hidden="" id="norn-code-block-webc-PpItu">
+		<span data-string="label" id="norn-code-block-webc-PpItu-copy">Copy {name} to clipboard</span>
 		<span data-string="copy">Copy</span>
 		<span data-string="copied">Copied</span>
 		<span data-string="failed">Copy failed</span>
@@ -379,7 +379,7 @@ STRIPE_SECRET_KEY=sk_test_...
 	<norn-copy-button>
 <button type="button" hidden="" data-value="⚠ Possible secret detected in .env.example:
   STRIPE_SECRET_KEY contains a value matching your local ~/.env
-" data-strings="norn-code-block-webc-bgZtr" data-compact="" data-surface="code"><span data-icons=""><norn-icon>
+" data-strings="norn-code-block-webc-PaCCA" data-compact="" data-surface="code"><span data-icons=""><norn-icon>
 <svg viewBox="0 0 24 24" aria-hidden="true">
 	<path d="M9 9h11v11H9zM15 9V4H4v11h5"></path>
 </svg>
@@ -399,8 +399,8 @@ STRIPE_SECRET_KEY=sk_test_...
 	<pre dir="ltr" data-language="text"><code>⚠ Possible secret detected in .env.example:
   STRIPE_SECRET_KEY contains a value matching your local ~/.env
 </code></pre>
-	<span hidden="" id="norn-code-block-webc-bgZtr">
-		<span data-string="label" id="norn-code-block-webc-bgZtr-copy">Copy {name} to clipboard</span>
+	<span hidden="" id="norn-code-block-webc-PaCCA">
+		<span data-string="label" id="norn-code-block-webc-PaCCA-copy">Copy {name} to clipboard</span>
 		<span data-string="copy">Copy</span>
 		<span data-string="copied">Copied</span>
 		<span data-string="failed">Copy failed</span>
@@ -419,7 +419,7 @@ STRIPE_SECRET_KEY=sk_test_...
 <h2 id="options"><a href="#options">Options</a></h2>
 
 </norn-heading-anchor>
-<norn-simple-table><span hidden="" id="norn-simple-table-webc-eKHgC"></span>
+<norn-simple-table><span hidden="" id="norn-simple-table-webc-JGjJ3"></span>
 <div><table>
 <thead>
 <tr>
