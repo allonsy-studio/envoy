@@ -1,0 +1,41 @@
+{
+	"$schema": "https://raw.githubusercontent.com/allonsy-studio/webc-resources/main/packages/webc-patterns/schema/project.schema.json",
+	"appleTouchIcon": "apple-touch-icon.png",
+	"favicon": "favicon.png",
+	"features": [
+		{
+			"description": "Your .env.example sets the shape & your root ~/.env supplies the values. Comments & blank lines are written through untouched.",
+			"title": "Template-driven"
+		},
+		{
+			"description": "Every .env.example under the project root gets its own .env, so five packages take one command, not five rounds of copy & paste.",
+			"title": "Monorepo-aware"
+		},
+		{
+			"description": "Envoy skips any .env that already exists, so it runs safely on every install. Keys missing from ~/.env fall back to the example value.",
+			"title": "Set it & forget it"
+		},
+		{
+			"description": "Envoy refuses to write into a .env that git tracks, & envoy --check fails a commit when a real secret has leaked into a staged file.",
+			"title": "Secrets in, never out"
+		},
+		{
+			"description": "Envoy reads ~/.env on your machine: no network calls, no accounts, no telemetry, & nothing to configure.",
+			"title": "Local-first"
+		},
+		{
+			"description": "An MCP server exposes copy_env & check_env, so Claude Code, Claude Desktop, & other MCP hosts can set up & check a project for you.",
+			"title": "MCP tools"
+		}
+	],
+	"install": "yarn add --dev @allons-y/envoy",
+	"lede": "Envoy reads each .env.example in your project as a template, fills it from the real values in your root ~/.env, & writes a complete .env beside it. Then it stays on as a guardrail, so those values never end up in a commit.",
+	"logo": "logo-envoy.png",
+	"ogImage": "og-image.png",
+	"tagline": "Environment setup, handled.",
+	"usage": {
+		"caption": "Run it on every install from package.json",
+		"code": "{\n  \"scripts\": {\n    \"postinstall\": \"envoy\",\n    \"precommit\": \"envoy --check\"\n  }\n}\n",
+		"language": "json"
+	}
+}
