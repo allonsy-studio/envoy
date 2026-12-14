@@ -1,0 +1,41 @@
+{
+	"$schema": "https://raw.githubusercontent.com/allonsy-studio/webc-resources/main/packages/webc-patterns/schema/project.schema.json",
+	"appleTouchIcon": "apple-touch-icon.png",
+	"favicon": "favicon.png",
+	"features": [
+		{
+			"description": "Your .env.example is the envelope & your root ~/.env holds what goes inside. Comments & blank lines arrive untouched.",
+			"title": "Hand-delivered"
+		},
+		{
+			"description": "Every .env.example under the project root gets its own .env, so five packages take one run, not five rounds of copy & paste.",
+			"title": "Every address on the route"
+		},
+		{
+			"description": "Envoy skips any .env that already exists, so it runs safely on every install. Keys missing from ~/.env fall back to the example value.",
+			"title": "Delivered on every install"
+		},
+		{
+			"description": "Envoy refuses to write into a .env that git tracks, & envoy --check fails a commit when a real secret has leaked into a staged file.",
+			"title": "Return to sender"
+		},
+		{
+			"description": "Envoy reads ~/.env on your machine & nowhere else: no network calls, no accounts, no telemetry, & nothing to configure.",
+			"title": "Never opens the mail"
+		},
+		{
+			"description": "An MCP server exposes copy_env & check_env, so Claude Code, Claude Desktop, & other MCP hosts can set up & check a project for you.",
+			"title": "MCP tools"
+		}
+	],
+	"install": "yarn add --dev @allons-y/envoy",
+	"lede": "Envoy is your project's courier. It reads each .env.example as a template, fills it from the real values in your root ~/.env, & delivers a complete .env beside it. Then it stays on as a guardrail, so those values never end up in a commit.",
+	"logo": "envoy-mark.png",
+	"ogImage": "og-image.png",
+	"tagline": "Environment setup, handled.",
+	"usage": {
+		"caption": "Onboard, then guard",
+		"code": "# Fill this project's .env from your ~/.env\nnpx @allons-y/envoy\n# ✨ Created /your/project/.env\n\n# Fail the commit if a real secret slipped into a tracked file\nenvoy --check\n",
+		"language": "sh"
+	}
+}

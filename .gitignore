@@ -49,3 +49,9 @@ types
 !.yarn/releases
 !.yarn/sdks
 !.yarn/versions
+
+# Docs site build output & accessibility check artifacts
+docs/_site
+docs/_a11y
+docs/cypress/screenshots
+docs/cypress/videos
